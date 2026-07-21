@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>С каких ИИ начать? ChatGPT, Claude или Gemini</title>
+<meta name="description" content="Личный разбор трех языковых моделей: для чего каждая, в чем трабл, что взять под свою задачу.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#10033;</text></svg>">
+<style>
+  :root{
+    --paper:#EDEBE4;
+    --paper-2:#F5F3EC;
+    --card:#FBFAF6;
+    --ink:#2B211C;
+    --ink-soft:#6B5D52;
+    --line:#DBD6C9;
+    --sky:#A6DCEC;
+    --sky-deep:#6FB9D6;
+    --mark:#4C93B0;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:'Inter','Helvetica Neue',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-weight:500;font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    padding-bottom:64px;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.12}
+  .fancy{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;letter-spacing:0}
+  .eyebrow{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:15px;color:var(--sky-deep);display:block;margin-bottom:8px}
+  u{text-decoration-color:var(--sky-deep);text-decoration-thickness:2px;text-underline-offset:2px}
+  .ftnote{margin-top:16px;font-size:13px;font-style:italic;color:var(--ink-soft);line-height:1.5}
+  .ftnote a{color:var(--mark)}
+
+  /* ---------- TOP BAR + MENU ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(237,235,228,.94);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .in{max-width:640px;margin:0 auto;padding:12px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-weight:700;font-size:15px;letter-spacing:-.01em}
+  .brand i{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--sky-deep)}
+  .burger{width:42px;height:38px;border:1px solid var(--line);border-radius:10px;
+    background:var(--card);display:flex;flex-direction:column;justify-content:center;
+    align-items:center;gap:4px;cursor:pointer;padding:0;flex:none}
+  .burger span{width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.2s}
+  .burger.x span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger.x span:nth-child(2){opacity:0}
+  .burger.x span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  .menu{position:fixed;inset:0;z-index:49;background:var(--ink);
+    transform:translateY(-100%);transition:transform .32s cubic-bezier(.5,0,.2,1);
+    display:flex;flex-direction:column;padding:80px 26px 30px;overflow-y:auto}
+  .menu.open{transform:translateY(0)}
+  .menu .lbl{font-family:Georgia,serif;font-style:italic;color:var(--sky);font-size:15px;margin:6px 0 14px}
+  .menu a{color:var(--paper);text-decoration:none;font-weight:600;font-size:21px;
+    letter-spacing:-.02em;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);
+    display:flex;align-items:center;gap:14px}
+  .menu a .n{font-size:13px;color:var(--sky);flex:none;width:26px;font-weight:500}
+
+  /* ---------- HERO ---------- */
+  .hero{background:var(--ink);color:var(--paper);padding:48px 0 42px}
+  .hero .eyebrow{color:var(--sky)}
+  .hero h1{font-size:clamp(32px,9vw,46px);font-weight:800;letter-spacing:-.03em;margin:12px 0 0}
+  .hero h1 .fancy{color:var(--sky);font-weight:400}
+  .hero .lede{font-size:17px;color:#D8D0C6;margin-top:18px;line-height:1.45}
+  .hero .sig{margin-top:16px;font-family:Georgia,serif;font-style:italic;font-size:15.5px;color:var(--sky)}
+
+  section{padding:40px 0}
+  .shead{margin-bottom:18px}
+  .shead h2{font-size:clamp(25px,6.5vw,32px);font-weight:800;letter-spacing:-.03em}
+  .shead .intro{color:var(--ink-soft);margin-top:10px;font-size:15.5px;line-height:1.5}
+  p.body{font-size:15.5px;line-height:1.6;margin-bottom:14px}
+  p.body:last-child{margin-bottom:0}
+  .rule{border:none;border-top:1px solid var(--line)}
+
+  /* trust block */
+  .trust{background:#E4F3FA;border:1px solid #BFE3F0;border-left:3px solid var(--sky-deep);
+    border-radius:var(--r);padding:22px 20px}
+  .trust p{font-size:15.5px;line-height:1.55;margin-bottom:11px}
+  .trust p:last-child{margin-bottom:0}
+  .trust b{font-weight:700}
+
+  /* soft note / highlight */
+  .note{margin-top:18px;background:var(--paper-2);border:1px solid var(--line);
+    border-left:3px solid var(--sky-deep);border-radius:12px;padding:16px 18px;
+    font-size:15px;color:var(--ink-soft);line-height:1.55}
+  .note b{color:var(--ink);font-weight:700}
+
+  /* ---------- MODEL CARD ---------- */
+  .model{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px}
+  .model .top{display:flex;align-items:center;gap:12px}
+  .model .num{font-size:13px;font-weight:600;color:#fff;background:var(--ink);
+    width:34px;height:34px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center}
+  .model h3{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .model .sub{font-family:Georgia,serif;font-style:italic;font-size:15px;color:var(--sky-deep);margin-top:10px;line-height:1.45}
+  .model p.body{margin-top:14px}
+  .lbl{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-soft);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+  .lbl .ast{color:var(--sky-deep);font-size:14px;letter-spacing:0}
+  .flist{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .flist li{position:relative;padding-left:18px;font-size:15px;line-height:1.5}
+  .flist li:before{content:"—";position:absolute;left:0;color:var(--sky-deep);font-weight:700}
+
+  /* collapsibles */
+  .faq{display:flex;flex-direction:column;gap:10px}
+  .qa{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .qa .q{padding:15px 16px;font-weight:700;font-size:15.5px;cursor:pointer;display:flex;
+    justify-content:space-between;gap:14px;align-items:center;letter-spacing:-.01em}
+  .qa .q .pm{font-size:22px;color:var(--mark);flex:none;transition:.2s;line-height:1}
+  .qa.open .q .pm{transform:rotate(45deg)}
+  .qa .a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .qa .a p{padding:0 16px 15px;font-size:15px;color:var(--ink-soft);line-height:1.55}
+
+  /* ---------- COMPARE TABS ---------- */
+  .tabs{display:flex;gap:7px;margin-bottom:14px}
+  .tab{flex:1;font-family:inherit;font-weight:700;font-size:14px;padding:12px 6px;border-radius:11px;
+    cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);transition:.15s}
+  .tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .panel{display:none}
+  .panel.on{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .verdict{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .verdict>div{padding:18px}
+  .verdict .minus{border-top:1px solid var(--line);background:var(--paper-2)}
+  .verdict .lab{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    margin-bottom:9px;display:flex;align-items:center;gap:8px}
+  .verdict .plus .lab{color:var(--mark)}
+  .verdict .minus .lab{color:var(--ink-soft)}
+  .verdict .sym{font-weight:800;font-size:14px}
+  .verdict ul{list-style:none;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:6px}
+  .verdict li{position:relative;padding-left:16px}
+  .verdict li:before{content:"—";position:absolute;left:0;color:var(--ink-soft)}
+
+  /* ---------- PICK TABLE ---------- */
+  .picks{display:flex;flex-direction:column;gap:11px}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px 18px}
+  .pick .need{font-weight:700;font-size:16px;letter-spacing:-.01em;line-height:1.35}
+  .pick .row{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:11px}
+  .pick .who{background:var(--sky);color:var(--ink);font-weight:700;font-size:13px;
+    padding:5px 12px;border-radius:20px;flex:none}
+  .pick .how{font-size:14.5px;color:var(--ink-soft);line-height:1.45}
+  .pull{margin-top:20px;background:var(--ink);border-radius:14px;padding:22px 20px;
+    font-family:Georgia,serif;font-style:italic;font-size:19px;line-height:1.4;color:var(--sky)}
+
+  /* ---------- DOWNLOAD ---------- */
+  .dl{display:flex;flex-direction:column;gap:12px}
+  .dlrow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px 18px}
+  .dlrow b{font-weight:800;font-size:17px;letter-spacing:-.01em}
+  .dlbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .dlbtns a{flex:1;min-width:88px;text-align:center;text-decoration:none;background:var(--paper-2);
+    border:1px solid var(--line);border-radius:11px;padding:11px 8px;font-weight:700;font-size:14px;color:var(--ink);transition:.15s}
+  .dlbtns a:active{background:var(--sky);border-color:var(--sky-deep)}
+
+  /* ---------- CTA ---------- */
+  .cta{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;margin-bottom:12px}
+  .cta.dark{background:var(--ink);border-color:var(--ink);color:#E4DCD2}
+  .cta .ct{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .cta.dark .ct{color:#fff}
+  .cta p{font-size:15.5px;line-height:1.55;margin-top:10px}
+  .cta.dark p{color:#D8D0C6}
+  .btn{display:block;width:100%;text-align:center;text-decoration:none;margin-top:16px;
+    background:var(--sky);color:var(--ink);border:none;border-radius:12px;padding:16px;
+    font-family:inherit;font-weight:700;font-size:16px;letter-spacing:-.01em;transition:.15s}
+  .btn:active{background:var(--sky-deep)}
+  .btn.line{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .cta.dark .btn.line{border-color:rgba(255,255,255,.25);color:var(--paper)}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px}
+  .about .who{font-weight:800;font-size:20px;letter-spacing:-.02em;margin-bottom:12px}
+  .about .who i{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--sky-deep)}
+  .about p{font-size:15.5px;line-height:1.55;margin-bottom:12px}
+  .about p:last-child{margin-bottom:0}
+  .about .kick{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:20px 0}
+  .disclaimer{margin-top:16px;font-size:12px;font-style:italic;color:var(--ink-soft);line-height:1.5}
+  .sign{margin-top:26px;text-align:center;font-family:Georgia,serif;font-style:italic;
+    font-size:16px;color:var(--ink-soft);line-height:1.6}
+
+  /* ---------- PROGRESS ---------- */
+  #prog{position:fixed;left:0;bottom:0;height:4px;width:0;background:var(--sky-deep);z-index:60;transition:width .1s}
+  #bar{position:fixed;left:0;right:0;bottom:0;height:4px;background:var(--line);z-index:59}
+  #totop{position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;cursor:pointer;
+    opacity:0;visibility:hidden;transition:.25s;z-index:58}
+  #totop.on{opacity:1;visibility:visible}
+
+  @media(max-width:420px){
+    .wrap{padding:0 18px}
+    .topbar .in{padding:12px 18px}
+    section{padding:34px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <div class="brand">С каких ИИ <i>начать</i></div>
+  <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+</div></div>
+
+<nav class="menu" id="menu">
+  <div class="lbl">навигация</div>
+  <a href="#trust"><span class="n">01</span>Почему мне можно доверять</a>
+  <a href="#intro"><span class="n">02</span>Вступление</a>
+  <a href="#chatgpt"><span class="n">03</span>ChatGPT</a>
+  <a href="#claude"><span class="n">04</span>Claude</a>
+  <a href="#gemini"><span class="n">05</span>Gemini</a>
+  <a href="#compare"><span class="n">06</span>Сравнение</a>
+  <a href="#pick"><span class="n">07</span>Что взять под свою задачу</a>
+  <a href="#download"><span class="n">08</span>Скачать</a>
+  <a href="#next"><span class="n">09</span>Что дальше</a>
+  <a href="#about"><span class="n">10</span>Обо мне</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">гайд по языковым моделям</span>
+  <h1>С каких ИИ <span class="fancy">начать?</span></h1>
+  <p class="lede">ChatGPT, Claude или Gemini? Спойлер: тебе нужны все три.</p>
+  <p class="sig">Личный разбор от человека, который работает с ними каждый день</p>
+</div></header>
+
+<!-- 1. TRUST -->
+<section id="trust"><div class="wrap">
+  <div class="shead"><span class="eyebrow">коротко обо мне</span><h2>Почему мне можно доверять</h2></div>
+  <div class="trust">
+    <p>Полтора года вайбкожу и работаю с языковыми моделями каждый день: собираю с их помощью рабочие процессы, прототипы и контент. Не программист по образованию — бакалавр журфака, пять лет проработала ассистентом в международных компаниях.</p>
+    <p><b>Это не обзор по обзорам. Здесь только то, чем пользуюсь сама каждый день.</b></p>
+  </div>
+</div></section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<!-- 2. INTRO -->
+<section id="intro"><div class="wrap">
+  <div class="shead"><span class="eyebrow">вступление</span><h2>Если ты пользуешься только ChatGPT</h2></div>
+  <p class="body">Если ты до сих пор пользуешься только ChatGPT, ты <u>сильно урезаешь</u> свои возможности.</p>
+  <p class="body">Больше года я работаю с языковыми моделями и ИИ-агентами, в том числе в разработке. И вижу, как многие по-прежнему не вникают в актуальные тренды: либо чувствуют, что уже опоздали, либо <u>не хотят тратить время</u> из-за изобилия противоречивой информации.</p>
+  <p class="body">Я тебя очень понимаю.</p>
+  <div class="note">При этом есть тенденции, которые стабильно развиваются уже не первый месяц и плотно укрепились в моей личной рутине. И могу с уверенностью сказать: <b>ChatGPT справляется далеко не со всеми задачами.</b></div>
+  <p class="body" style="margin-top:18px">Ниже — мой личный арсенал.</p>
+  <p class="ftnote">* У всех трех моделей есть бесплатные версии. Можно потестить и решить, нужна ли подписка. Ссылки — <a href="#download">внизу</a>.</p>
+</div></section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<!-- 3. CHATGPT -->
+<section id="chatgpt"><div class="wrap">
+  <div class="model">
+    <div class="top"><div class="num">01</div><h3>ChatGPT</h3></div>
+    <p class="sub">для ежедневного использования — быстро, на ходу, без глубокой аналитики</p>
+    <p class="body">Для чего использую: быстро получить ответ, побрейнштормить, накидать идеи в пути. Есть голосовой ассистент — удобно, когда руки заняты.</p>
+
+    <div class="lbl"><span class="ast">&#10033;</span> в чем трабл</div>
+    <div class="faq">
+      <div class="qa"><div class="q"><span>Качество выдачи</span><span class="pm">+</span></div>
+        <div class="a"><p>Чтобы получить сносный ответ, нужен не только детальный промпт, но и несколько итераций с правками. И даже так я не получаю того, что дает другая модель.</p></div></div>
+      <div class="qa"><div class="q"><span>Подхалимство</span><span class="pm">+</span></div>
+        <div class="a"><p>Часто использует эмоционально окрашенные слова, оставляет оценочные суждения; меньше честности, структуры и фактуры. Меня, как бакалавра журфака, такое сильно бесит.</p></div></div>
+      <div class="qa"><div class="q"><span>Интерфейс</span><span class="pm">+</span></div>
+        <div class="a"><p>Тут стопроцентная вкусовщина. Но когда есть альтернатива, начинаешь иначе смотреть на привычное.</p></div></div>
+      <div class="qa"><div class="q"><span>Все в одном месте</span><span class="pm">+</span></div>
+        <div class="a"><p>Помощник-универсал: и голос, и фото, и видео. Мне такое не нравится; больше доверия к инструменту, который решает смежные задачи.</p></div></div>
+    </div>
+
+    <div class="note" style="margin-top:20px">Я не чищу контекст о себе, который он собирает, поэтому иногда получаю результаты с его учетом. <b>Для проектной работы точно его не использую.</b></div>
+  </div>
+</div></section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<!-- 4. CLAUDE -->
+<section id="claude"><div class="wrap">
+  <div class="model">
+    <div class="top"><div class="num">02</div><h3>Claude</h3></div>
+    <p class="sub">мой фаворит — когда важна честность и прагматичность</p>
+
+    <div class="lbl"><span class="ast">&#10033;</span> что незаменимо</div>
+    <ul class="flist">
+      <li>почти нет машинных маркеров: избитых метафор, симметричных абзацев;</li>
+      <li>глубокая, детальная, нетривиальная аргументация;</li>
+      <li>опирается на логику, а не на нагромождение терминов;</li>
+      <li>артефакты: сайты, приложения, дашборды, конструкторы;</li>
+      <li>супер адаптируется под пользователя, улавливает полутона;</li>
+      <li>интеллектуально честен: признает ограничения.</li>
+    </ul>
+
+    <div class="lbl"><span class="ast">&#10033;</span> для чего использую</div>
+    <p class="body" style="margin-top:0">Проектная работа, когда важен контекст, стиль, структура, визуализация. Например: исследования, аналитика, помощник по задачам (тренинг, английский, PR), <u>прототип продукта с нуля</u>.</p>
+
+    <div class="note" style="margin-top:20px">Этот магнит и мой блог собраны в связке с Claude — <b>то, что ты сейчас читаешь, и есть пример артефакта.</b></div>
+  </div>
+</div></section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<!-- 5. GEMINI -->
+<section id="gemini"><div class="wrap">
+  <div class="model">
+    <div class="top"><div class="num">03</div><h3>Gemini</h3></div>
+    <p class="sub">ставка на экосистему Google — встраивается в то, чем ты уже пользуешься</p>
+    <p class="body">Gemini — про другое. Не про «лучше пишет», а про то, как модель работает с тем, что у тебя уже есть: <u>почта, документы, диск</u>. Все в одном потоке.</p>
+
+    <div class="lbl"><span class="ast">&#10033;</span> что сильно</div>
+    <ul class="flist">
+      <li>креативная работа с текстом на русском (нативнее, чем Claude);</li>
+      <li>интеграция с Google Workspace: Gmail, Docs, Drive;</li>
+      <li>отлично для мультимедийных материалов;</li>
+      <li>быстрая аналитика: со ссылками на источники, структурно;</li>
+      <li>режим глубокого рассуждения — упор на чистую логику;</li>
+      <li>окно контекста, в которое влезает целый архив документов.</li>
+    </ul>
+
+    <div class="lbl"><span class="ast">&#10033;</span> в чем трабл</div>
+    <div class="faq">
+      <div class="qa"><div class="q"><span>Тексты бывают слишком гладкими</span><span class="pm">+</span></div>
+        <div class="a"><p>Не хватает характера: гладко, ровно, но без голоса.</p></div></div>
+      <div class="qa"><div class="q"><span>Теряет ранний контекст</span><span class="pm">+</span></div>
+        <div class="a"><p>При длинных диалогах может забыть, о чем вы договорились в начале.</p></div></div>
+      <div class="qa"><div class="q"><span>Слишком уверенно подает информацию</span><span class="pm">+</span></div>
+        <div class="a"><p>Иногда выдает как факт то, что требует проверки. Сверяй по источникам.</p></div></div>
+      <div class="qa"><div class="q"><span>Интерфейс под проектную работу</span><span class="pm">+</span></div>
+        <div class="a"><p>Менее удобен, когда у тебя несколько потоков одновременно.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<!-- 6. COMPARE -->
+<section id="compare"><div class="wrap">
+  <div class="shead"><span class="eyebrow">сравнение</span><h2>Не «какая лучше», а «какая лучше для этого»</h2></div>
+  <div class="tabs">
+    <button class="tab on" data-p="p-gpt">ChatGPT</button>
+    <button class="tab" data-p="p-cl">Claude</button>
+    <button class="tab" data-p="p-gm">Gemini</button>
+  </div>
+
+  <div class="panel on" id="p-gpt"><div class="verdict">
+    <div class="plus"><div class="lab"><span class="sym">&#10033;</span> Преимущества</div>
+      <ul><li>Самый быстрый универсал</li><li>Мультимодальные инструменты: голос, фото, видео</li><li>Огромная экосистема приложений</li></ul></div>
+    <div class="minus"><div class="lab"><span class="sym">&#9633;</span> Задачи</div>
+      <ul><li>Быстрые ответы на ходу, брейншторм</li><li>Голосовой помощник</li><li>Работа с изображениями и видео</li></ul></div>
+  </div></div>
+
+  <div class="panel" id="p-cl"><div class="verdict">
+    <div class="plus"><div class="lab"><span class="sym">&#10033;</span> Преимущества</div>
+      <ul><li>«Человечные» тексты без машинных маркеров</li><li>Глубокая аргументация и логика</li><li>Артефакты: сайты, приложения, дашборды</li><li>Интеллектуальная честность</li></ul></div>
+    <div class="minus"><div class="lab"><span class="sym">&#9633;</span> Задачи</div>
+      <ul><li>Проектная работа с контекстом и стилем</li><li>Программирование и рефакторинг</li><li>Исследования и аналитика</li><li>Прототипы с нуля</li><li>Качественные тексты</li></ul></div>
+  </div></div>
+
+  <div class="panel" id="p-gm"><div class="verdict">
+    <div class="plus"><div class="lab"><span class="sym">&#10033;</span> Преимущества</div>
+      <ul><li>Бесшовная интеграция с Google Workspace</li><li>Большие документы целиком</li><li>Креативный русский язык</li><li>Режим глубокого рассуждения для логических задач</li></ul></div>
+    <div class="minus"><div class="lab"><span class="sym">&#9633;</span> Задачи</div>
+      <ul><li>Gmail, Docs, Drive в одном потоке</li><li>Анализ больших документов</li><li>Мультимедийные материалы</li><li>Абстрактные и научные задачи</li></ul></div>
+  </div></div>
+</div></section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<!-- 7. PICK -->
+<section id="pick"><div class="wrap">
+  <div class="shead"><span class="eyebrow">короткий подбор</span><h2>Что взять под свою задачу</h2>
+    <p class="intro">Выбираешь ситуацию — видишь модель и первый шаг.</p></div>
+  <div class="picks">
+    <div class="pick"><div class="need">Быстрый ответ на ходу, руки заняты</div>
+      <div class="row"><span class="who">ChatGPT</span><span class="how">голосовой режим в приложении</span></div></div>
+    <div class="pick"><div class="need">Написать текст, который не звучит машинно</div>
+      <div class="row"><span class="who">Claude</span><span class="how">дай ему свой прошлый текст как образец</span></div></div>
+    <div class="pick"><div class="need">Разобрать длинный документ или переписку</div>
+      <div class="row"><span class="who">Gemini</span><span class="how">загрузи файл целиком и спроси выводы</span></div></div>
+    <div class="pick"><div class="need">Собрать страницу, дашборд, мини-приложение</div>
+      <div class="row"><span class="who">Claude</span><span class="how">опиши задачу словами, без кода</span></div></div>
+    <div class="pick"><div class="need">Навести порядок в почте и документах</div>
+      <div class="row"><span class="who">Gemini</span><span class="how">начни с одной папки на диске</span></div></div>
+    <div class="pick"><div class="need">Накидать идеи и варианты</div>
+      <div class="row"><span class="who">ChatGPT</span><span class="how">попроси десять вариантов, потом сузь</span></div></div>
+  </div>
+  <div class="pull">Правило простое: сначала задача, потом инструмент. Не наоборот.</div>
+</div></section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<!-- 8. DOWNLOAD -->
+<section id="download"><div class="wrap">
+  <div class="shead"><span class="eyebrow">ссылки</span><h2>Скачать</h2>
+    <p class="intro">Все модели бесплатны — зарегистрируйся и начни.</p></div>
+  <div class="dl">
+    <div class="dlrow"><b>ChatGPT</b><div class="dlbtns">
+      <a href="https://chat.openai.com" target="_blank" rel="noopener">Веб</a>
+      <a href="https://apps.apple.com/app/chatgpt/id6448311069" target="_blank" rel="noopener">iOS</a>
+      <a href="https://play.google.com/store/apps/details?id=com.openai.chatgpt" target="_blank" rel="noopener">Android</a>
+    </div></div>
+    <div class="dlrow"><b>Claude</b><div class="dlbtns">
+      <a href="https://claude.ai" target="_blank" rel="noopener">Веб</a>
+      <a href="https://apps.apple.com/app/claude-by-anthropic/id6473753684" target="_blank" rel="noopener">iOS</a>
+      <a href="https://play.google.com/store/apps/details?id=com.anthropic.claude" target="_blank" rel="noopener">Android</a>
+    </div></div>
+    <div class="dlrow"><b>Gemini</b><div class="dlbtns">
+      <a href="https://gemini.google.com" target="_blank" rel="noopener">Веб</a>
+      <a href="https://apps.apple.com/app/google-gemini/id6477141491" target="_blank" rel="noopener">iOS</a>
+      <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.bard" target="_blank" rel="noopener">Android</a>
+    </div></div>
+  </div>
+</div></section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<!-- 9. NEXT -->
+<section id="next"><div class="wrap">
+  <div class="shead"><span class="eyebrow">следующий шаг</span><h2>Что дальше</h2>
+    <p class="intro">Изучить интерфейс моделей на бесплатной версии — полдела. Дальше возникает вопрос, как начать применять ИИ в своих делах.</p></div>
+
+  <div class="cta">
+    <div class="ct">Каждый день — один реальный кейс</div>
+    <p>Каждый день выкладываю, что реально сделала с ИИ за сутки: задача, сколько заняло, что получилось. Подписывайся, собираем там сообщество энтузиастов.</p>
+    <a class="btn" href="https://t.me/ustikris" target="_blank" rel="noopener">Перейти в Telegram-канал</a>
+  </div>
+
+  <div class="cta dark">
+    <div class="ct">Настройка под твои задачи</div>
+    <p>Если нужна полная настройка личной и рабочей рутины, архитектура под твои задачи и разбор твоих процессов — приходи на консультацию.</p>
+    <a class="btn" href="https://t.me/ussti" target="_blank" rel="noopener">Написать мне</a>
+  </div>
+</div></section>
+
+<div class="wrap"><hr class="rule"></div>
+
+<!-- 10. ABOUT -->
+<section id="about"><div class="wrap">
+  <div class="shead"><span class="eyebrow">знакомство</span><h2>Обо мне</h2></div>
+  <div class="about">
+    <div class="who">я Крис, <i>@kris.usti</i></div>
+    <p>Больше полутора лет занимаюсь вайбкодингом. Использую ИИ и в работе, и в самых бытовых делах.</p>
+    <p>И знаю, как бывает: кажется, что это сложно, не для тебя, что ты <u>отстала от жизни</u>, не успеваешь, не осилишь. «Я вообще нифига не айтишник» (хаха — я тоже так думала).</p>
+    <p>Но модели стали умнее, удобнее, практичнее, мобильнее. Порог входа снизился настолько, что единственное, что тебя останавливает — это <u>решение попробовать</u>.</p>
+    <p class="kick">Я не позволю вам игнорировать ИИ в 2026 году :)</p>
+    <p>Когда рутина ускоряется в разы, а то, что казалось невозможным, вдруг делается за вечер — это тот момент, когда понимаешь: <u>мир изменился</u>. И ты можешь быть частью этого уже сегодня.</p>
+    <p>В блоге я делюсь точечными рекомендациями из своего опыта — как внедрить ИИ в повседневные задачи, не бояться его и найти свой подход.</p>
+    <a class="btn line" href="https://www.instagram.com/kris.usti" target="_blank" rel="noopener">Instagram: @kris.usti *</a>
+    <p class="disclaimer">* Instagram признан экстремистской организацией и запрещен на территории РФ.</p>
+  </div>
+  <p class="sign">Я прохожу этот путь вместе с тобой. Неидеально.<br>И рада тебе!<br>— Крис</p>
+</div></section>
+
+<div id="bar"></div><div id="prog"></div>
+<button id="totop" aria-label="Наверх">&#8593;</button>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){burger.classList.toggle('x');menu.classList.toggle('open')});
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){burger.classList.remove('x');menu.classList.remove('open')})
+  });
+
+  document.addEventListener('click',function(e){
+    var q=e.target.closest('.qa .q');
+    if(!q) return;
+    var qa=q.parentElement,a=qa.querySelector('.a');
+    qa.classList.toggle('open');
+    a.style.maxHeight=qa.classList.contains('open')?(a.scrollHeight+'px'):'0px';
+  });
+
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+      document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on');
+      document.getElementById(t.dataset.p).classList.add('on');
+    });
+  });
+
+  var prog=document.getElementById('prog'),totop=document.getElementById('totop');
+  window.addEventListener('scroll',function(){
+    var s=document.documentElement.scrollTop,
+        h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+    prog.style.width=(h>0?(s/h)*100:0)+'%';
+    totop.classList.toggle('on',s>400);
+  });
+  totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>
